@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Maciej Makoś</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════
+   RESET & VARIABLES
+   ════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#08080d;--bg-raised:#0e0e14;--bg-card:#15151d;
+  --border:rgba(255,255,255,0.06);--border-hover:rgba(255,255,255,0.12);
+  --text:#eeeef2;--text-muted:rgba(255,255,255,0.45);--text-dim:rgba(255,255,255,0.22);
+  --accent:#f97316;--accent-hover:#fb923c;--accent-glow:rgba(249,115,22,0.15);
+  --radius:16px;--radius-sm:10px;
+  --font-display:'Space Grotesk',sans-serif;--font-body:'Inter',sans-serif;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{border:none;background:none;cursor:pointer;font:inherit;color:inherit}
+img,video{display:block;max-width:100%}
+
+/* ════════════════════════════════════
+   LAYOUT
+   ════════════════════════════════════ */
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+
+/* ════════════════════════════════════
+   NAVIGATION
+   ════════════════════════════════════ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.2rem 2.5rem;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(8,8,13,0.75);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);transition:background 0.4s;
+}
+.nav-logo{font-family:var(--font-display);font-weight:700;font-size:0.92rem;transition:color 0.3s}
+.nav-logo:hover{color:var(--accent)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:0.8rem;font-weight:500;color:var(--text-muted);transition:color 0.3s;letter-spacing:0.02em}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.active{color:var(--accent)}
+
+/* ════════════════════════════════════
+   HERO
+   ════════════════════════════════════ */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;position:relative;padding:6rem 2rem;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,0.035) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse 55% 55% at 50% 50%,black,transparent);
+  -webkit-mask-image:radial-gradient(ellipse 55% 55% at 50% 50%,black,transparent);
+}
+.hero::after{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:700px;height:700px;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-label{
+  font-size:0.75rem;font-weight:600;color:var(--accent);text-transform:uppercase;
+  letter-spacing:0.18em;margin-bottom:2rem;position:relative;z-index:1;
+}
+.hero-title{
+  font-family:var(--font-display);font-size:clamp(3.5rem,9vw,7.5rem);font-weight:700;
+  line-height:0.95;letter-spacing:-0.035em;
+  background:linear-gradient(135deg,#fff 35%,var(--accent));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:1.5rem;position:relative;z-index:1;
+}
+.hero-sub{
+  font-size:1.1rem;color:var(--text-muted);max-width:460px;line-height:1.7;
+  margin-bottom:3.5rem;position:relative;z-index:1;
+}
+.hero-stats{display:flex;gap:4rem;position:relative;z-index:1}
+.hero-stat-num{font-family:var(--font-display);font-size:2.5rem;font-weight:700}
+.hero-stat-label{font-size:0.72rem;color:var(--text-dim);margin-top:0.3rem;text-transform:uppercase;letter-spacing:0.06em}
+.scroll-hint{
+  position:absolute;bottom:2.5rem;display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  color:var(--text-dim);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;
+}
+.scroll-hint::after{
+  content:'';width:1px;height:36px;background:linear-gradient(var(--accent),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ════════════════════════════════════
+   SECTION COMMON
+   ════════════════════════════════════ */
+.section{padding:7rem 0;position:relative}
+.section--alt{background:var(--bg-raised)}
+.section-num{
+  font-family:var(--font-display);font-size:0.7rem;font-weight:600;color:var(--accent);
+  letter-spacing:0.16em;text-transform:uppercase;margin-bottom:1rem;display:block;
+}
+.section-title{
+  font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:700;
+  letter-spacing:-0.02em;margin-bottom:0.75rem;
+}
+.section-desc{font-size:1rem;color:var(--text-muted);max-width:500px;line-height:1.65;margin-bottom:3.5rem}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+
+/* ════════════════════════════════════
+   CARD COMPONENT
+   ════════════════════════════════════ */
+.card{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--bg-card);cursor:pointer;transition:transform 0.5s var(--ease),box-shadow 0.5s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 80px rgba(0,0,0,0.45)}
+.card__img{width:100%;height:100%;object-fit:cover;transition:transform 0.65s var(--ease)}
+.card:hover .card__img{transform:scale(1.07)}
+.card__overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(transparent 35%,rgba(0,0,0,0.9));
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;
+  opacity:0;transition:opacity 0.35s;
+}
+.card:hover .card__overlay{opacity:1}
+.card__tag{
+  position:absolute;top:1rem;left:1rem;
+  background:rgba(0,0,0,0.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.08);padding:0.25rem 0.7rem;border-radius:6px;
+  font-size:0.62rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;
+  letter-spacing:0.06em;z-index:5;opacity:0;transform:translateY(-5px);transition:all 0.3s;
+}
+.card:hover .card__tag{opacity:1;transform:translateY(0)}
+.card__title{font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:0.2rem}
+.card__desc{font-size:0.78rem;color:var(--text-muted);line-height:1.5}
+.card__badge{
+  display:inline-block;background:var(--accent);color:#fff;padding:0.2rem 0.65rem;border-radius:5px;
+  font-size:0.6rem;font-weight:700;margin-top:0.6rem;width:fit-content;text-transform:uppercase;letter-spacing:0.04em;
+}
+
+/* ════════════════════════════════════
+   MASONRY-LIKE GRID (aspect-ratio based)
+   ════════════════════════════════════ */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;
+}
+.gallery-grid .card{position:relative;overflow:hidden;border-radius:var(--radius)}
+.gallery-grid .card .card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Aspect ratio helpers */
+.ar-square{aspect-ratio:1/1}
+.ar-portrait{aspect-ratio:595/842}
+.ar-landscape-wide{aspect-ratio:3591/2458}
+.ar-landscape{aspect-ratio:1440/1024}
+.ar-logo{aspect-ratio:976/490}
+.ar-mockup{aspect-ratio:1500/1125}
+.ar-tall{aspect-ratio:3644/6776}
+.ar-draco{aspect-ratio:1/1.85}
+.ar-logo-square{aspect-ratio:1/1}
+
+/* Special spans */
+.span-2{grid-column:span 2}
+.span-row-2{grid-row:span 2}
+
+/* ════════════════════════════════════
+   SOCIAL MEDIA GRID
+   ════════════════════════════════════ */
+.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.social-grid .card{aspect-ratio:1}
+.social-grid .card .card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ════════════════════════════════════
+   BRANDING GRID
+   ════════════════════════════════════ */
+.brand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.brand-grid .card{aspect-ratio:976/490;border:1px solid var(--border);transition:transform 0.5s var(--ease),box-shadow 0.5s var(--ease),border-color 0.3s;overflow:hidden}
+.brand-grid .card:hover{border-color:var(--border-hover)}
+.brand-grid .card .card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;padding:0;transform:scale(1.55);transition:transform 0.5s var(--ease)}
+
+/* ════════════════════════════════════
+   WEB SECTION
+   ════════════════════════════════════ */
+.web-featured{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:1440/1024}
+.web-featured .card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+
+/* ════════════════════════════════════
+   VIDEO CAROUSEL
+   ════════════════════════════════════ */
+.carousel{position:relative;overflow:hidden;border-radius:20px;background:#000}
+.carousel__track{display:flex;transition:transform 0.7s var(--ease);will-change:transform}
+.carousel__slide{
+  min-width:100%;position:relative;aspect-ratio:3600/2400;
+}
+.carousel__slide video{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+/* Gradient overlays */
+.carousel__slide::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(transparent 50%,rgba(0,0,0,0.75));
+  pointer-events:none;z-index:2;
+}
+/* Slide info */
+.carousel__info{
+  position:absolute;bottom:0;left:0;right:0;z-index:5;
+  padding:2rem 2.5rem;display:flex;align-items:flex-end;justify-content:space-between;
+}
+.carousel__info-text h3{
+  font-family:var(--font-display);font-size:clamp(1.4rem,3vw,2rem);font-weight:700;color:#fff;
+  margin-bottom:0.15rem;
+}
+.carousel__info-text span{
+  font-size:0.7rem;font-weight:600;color:var(--accent);text-transform:uppercase;
+  letter-spacing:0.12em;display:block;margin-bottom:0.4rem;
+}
+.carousel__info-text p{font-size:0.85rem;color:rgba(255,255,255,0.55)}
+/* Counter badge */
+.carousel__counter{
+  font-family:var(--font-display);font-size:0.8rem;font-weight:600;color:rgba(255,255,255,0.4);
+  background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  padding:0.45rem 1rem;border-radius:100px;border:1px solid rgba(255,255,255,0.1);
+  white-space:nowrap;
+}
+.carousel__counter b{color:#fff}
+/* Arrow buttons */
+.carousel__btn{
+  position:absolute;top:50%;z-index:10;transform:translateY(-50%);
+  width:50px;height:50px;border-radius:50%;
+  background:rgba(255,255,255,0.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1.5px solid rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  color:#fff;font-size:1.3rem;
+  transition:all 0.35s var(--ease);
+}
+.carousel__btn:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-50%) scale(1.1)}
+.carousel__btn--prev{left:1.25rem}
+.carousel__btn--next{right:1.25rem}
+/* Progress bar */
+.carousel__progress{
+  position:absolute;bottom:0;left:0;right:0;height:3px;z-index:10;
+  background:rgba(255,255,255,0.08);
+}
+.carousel__progress-bar{
+  height:100%;width:0%;background:var(--accent);
+  transition:width 0.3s linear;
+}
+.carousel__progress-bar.animating{transition:width linear}
+/* Dot indicators */
+.carousel__dots{
+  position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);z-index:10;
+  display:flex;gap:0.5rem;
+}
+.carousel__dot{
+  width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.2);
+  cursor:pointer;transition:all 0.3s;border:none;padding:0;
+}
+.carousel__dot.active{background:var(--accent);width:28px;border-radius:4px}
+
+/* Play/pause hint */
+.carousel__play-state{
+  position:absolute;top:1.25rem;right:1.25rem;z-index:10;
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(0,0,0,0.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:all 0.3s;
+}
+.carousel__play-state:hover{background:rgba(0,0,0,0.7)}
+.carousel__play-state svg{width:16px;height:16px;fill:#fff}
+
+@media(max-width:768px){
+  .carousel__btn{width:40px;height:40px;font-size:1rem}
+  .carousel__btn--prev{left:0.75rem}
+  .carousel__btn--next{right:0.75rem}
+  .carousel__info{padding:1.25rem 1.5rem;flex-direction:column;align-items:flex-start;gap:0.75rem}
+  .carousel__slide{aspect-ratio:16/11}
+}
+@media(max-width:480px){
+  .carousel__slide{aspect-ratio:16/12}
+  .carousel__info-text h3{font-size:1.2rem}
+}
+
+/* ════════════════════════════════════
+   CTA
+   ════════════════════════════════════ */
+.cta{padding:10rem 0;text-align:center;position:relative}
+.cta::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:600px;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 65%);
+  pointer-events:none;
+}
+.cta-title{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);font-weight:700;margin-bottom:1rem;position:relative}
+.cta-sub{font-size:1.05rem;color:var(--text-muted);margin-bottom:2.5rem;position:relative}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:0.5rem;padding:1rem 2.5rem;
+  background:var(--accent);color:#fff;font-weight:700;font-size:0.9rem;border-radius:100px;
+  transition:all 0.35s var(--ease);position:relative;
+}
+.cta-btn:hover{background:var(--accent-hover);transform:translateY(-3px);box-shadow:0 15px 50px var(--accent-glow)}
+.cta-btn svg{transition:transform 0.3s}
+.cta-btn:hover svg{transform:translateX(3px)}
+
+/* ════════════════════════════════════
+   FOOTER
+   ════════════════════════════════════ */
+.footer{padding:3rem 0;text-align:center;border-top:1px solid var(--border);font-size:0.78rem;color:var(--text-dim)}
+.footer a{color:var(--accent);transition:color 0.3s}
+.footer a:hover{color:var(--accent-hover)}
+
+/* ════════════════════════════════════
+   LIGHTBOX
+   ════════════════════════════════════ */
+.lightbox{
+  position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.92);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.4s;
+}
+.lightbox.active{opacity:1;pointer-events:all}
+.lightbox__img{max-width:90vw;max-height:85vh;border-radius:var(--radius);object-fit:contain;transform:scale(0.92);transition:transform 0.4s var(--ease)}
+.lightbox.active .lightbox__img{transform:scale(1)}
+.lightbox__close{
+  position:absolute;top:1.5rem;right:1.5rem;width:48px;height:48px;border-radius:50%;
+  background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background 0.3s;font-size:1.4rem;color:var(--text-muted);
+}
+.lightbox__close:hover{background:rgba(255,255,255,0.15)}
+
+/* ════════════════════════════════════
+   REVEAL ANIMATIONS
+   ════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.08s}.reveal-d2{transition-delay:.16s}.reveal-d3{transition-delay:.24s}
+.reveal-d4{transition-delay:.32s}.reveal-d5{transition-delay:.40s}.reveal-d6{transition-delay:.48s}
+.reveal-d7{transition-delay:.56s}.reveal-d8{transition-delay:.64s}.reveal-d9{transition-delay:.72s}
+
+/* ════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════ */
+@media(max-width:1024px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .social-grid{grid-template-columns:repeat(2,1fr)}
+  .brand-grid{grid-template-columns:repeat(2,1fr)}
+  .span-2{grid-column:span 1}
+  .hero-stats{gap:2.5rem}
+}
+@media(max-width:768px){
+  .container{padding:0 1.25rem}
+  .section{padding:5rem 0}
+  .nav-links{display:none}
+  .nav{padding:1rem 1.5rem}
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery-grid .span-2{grid-column:span 1}
+  .gallery-grid .span-row-2{grid-row:span 1}
+  .ar-draco{aspect-ratio:1/1.4}
+  .social-grid{grid-template-columns:repeat(2,1fr)}
+  .brand-grid{grid-template-columns:1fr}
+  .hero-stats{flex-direction:column;gap:1.5rem}
+  .hero-sub{font-size:0.95rem;padding:0 0.5rem}
+  .cta{padding:6rem 0}
+  .section-title{font-size:1.8rem}
+  .web-featured{aspect-ratio:16/11}
+}
+@media(max-width:480px){
+  .social-grid{grid-template-columns:1fr}
+  .hero-title{font-size:3rem}
+  .section{padding:3.5rem 0}
+  .hero{min-height:90vh;padding:5rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ NAV ════════════ -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">&larr; M.Makoś</a>
+  <div class="nav-links">
+    <a href="#studia">Projekty Studia</a>
+    <a href="#biznesowe">Projekty Biznesowe</a>
+    <a href="#filmy">Filmy</a>
+  </div>
+</nav>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <span class="hero-label reveal">Maciej Makoś — Designer &amp; Developer</span>
+  <h1 class="hero-title reveal reveal-d1">Selected<br>Work</h1>
+  <p class="hero-sub reveal reveal-d2">Projekty studenckie, realizacje dla firm, grafiki, branding i materiały drukowane.</p>
+  <div class="hero-stats reveal reveal-d3">
+    <div class="hero-stat">
+      <div class="hero-stat-num">20+</div>
+      <div class="hero-stat-label">Projektów</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">3</div>
+      <div class="hero-stat-label">Kategorie</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">5+</div>
+      <div class="hero-stat-label">Klientów</div>
+    </div>
+  </div>
+  <div class="scroll-hint">Przewiń</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     01 — PROJEKTY STUDIA
+     ══════════════════════════════════════════════════ -->
+<section class="section" id="studia">
+  <div class="container">
+    <span class="section-num reveal">01 — Projekty Studenckie</span>
+    <h2 class="section-title reveal">Projekty ze Studiów</h2>
+    <p class="section-desc reveal">Projekty realizowane w ramach studiów — od brandingu po okładki magazynów i plakaty koncertowe.</p>
+
+    <!-- DRACO WORLD — full width hero card -->
+    <div class="card reveal" style="aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;position:relative" data-img="PROJEKTY/PROJEKTY_STUDIA/DRACO WORD PRACA NA STUDIA.png">
+      <img class="card__img" src="PROJEKTY/PROJEKTY_STUDIA/DRACO WORD PRACA NA STUDIA.png" alt="Draco World — strona muzyczna" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center">
+      <span class="card__tag">Featured Project</span>
+      <div class="card__overlay">
+        <h3 class="card__title">DRACO WORLD</h3>
+        <p class="card__desc">Pełna strona muzyczna — dark theme, galeria artysty, dyskografia, Grammy showcase</p>
+        <span class="card__badge">Web Design</span>
+      </div>
+    </div>
+
+    <div class="gallery-grid" style="margin-top:1.25rem">
+
+      <!-- Plakat Alex Vein — 3591x2458 landscape wide, span 2 cols -->
+      <div class="card span-2 ar-landscape-wide reveal reveal-d1" data-img="PROJEKTY/PROJEKTY_STUDIA/2 grafiki w 1 zdjęciu plakat alexvein.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_STUDIA/2 grafiki w 1 zdjęciu plakat alexvein.png" alt="Plakat koncertowy Alex Vein" loading="lazy">
+        <span class="card__tag">Poster Design</span>
+        <div class="card__overlay">
+          <h3 class="card__title">Alex Vein — Plakat koncertowy</h3>
+          <p class="card__desc">Dwie wersje graficzne plakatu — kolorystyka retro i line art</p>
+          <span class="card__badge">Poster Design</span>
+        </div>
+      </div>
+
+      <!-- VOUGE okładka — 595x842 portrait -->
+      <div class="card ar-portrait reveal reveal-d2" data-img="PROJEKTY/PROJEKTY_STUDIA/Vouge Moja dziewczyna.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_STUDIA/Vouge Moja dziewczyna.png" alt="VOGUE — okładka magazynu" loading="lazy">
+        <span class="card__tag">Magazine</span>
+        <div class="card__overlay">
+          <h3 class="card__title">VOGUE — Okładka</h3>
+          <p class="card__desc">Projekt okładki magazynu modowego</p>
+          <span class="card__badge">Magazine Cover</span>
+        </div>
+      </div>
+
+      <!-- VOUGE Okładka modowa — 595x842 portrait -->
+      <div class="card ar-portrait reveal reveal-d3" data-img="PROJEKTY/PROJEKTY_STUDIA/OKŁADKA MODOWA PROJEKT NA STUDIA.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_STUDIA/OKŁADKA MODOWA PROJEKT NA STUDIA.png" alt="Okładka modowa — projekt" loading="lazy">
+        <span class="card__tag">Magazine</span>
+        <div class="card__overlay">
+          <h3 class="card__title">Okładka Modowa</h3>
+          <p class="card__desc">Projekt okładki magazynu — sesja zdjęciowa</p>
+          <span class="card__badge">Editorial Design</span>
+        </div>
+      </div>
+
+      <!-- VOUGE Mockup — 1500x1125 landscape -->
+      <div class="card span-2 ar-mockup reveal reveal-d4" data-img="PROJEKTY/PROJEKTY_STUDIA/Projekt na studia moja dziewczyna okładka VOUGE MOCKUP.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_STUDIA/Projekt na studia moja dziewczyna okładka VOUGE MOCKUP.png" alt="VOGUE Mockup 3D" loading="lazy">
+        <span class="card__tag">Mockup</span>
+        <div class="card__overlay">
+          <h3 class="card__title">VOGUE — Mockup 3D</h3>
+          <p class="card__desc">Realistyczny mockup magazynu modowego</p>
+          <span class="card__badge">3D Mockup</span>
+        </div>
+      </div>
+
+      <!-- TECHMAGIC — po VOGUE Mockup, taki sam rozmiar -->
+      <div class="card span-2 ar-mockup reveal reveal-d5" data-img="PROJEKTY/PROJEKTY_BIZNESOWE/TECHMAGIC.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_BIZNESOWE/TECHMAGIC.png" alt="Tech Magic — strona internetowa" loading="lazy">
+        <span class="card__tag">Web Design</span>
+        <div class="card__overlay">
+          <h3 class="card__title">Tech Magic</h3>
+          <p class="card__desc">Strona marki technologicznej — "Find new way"</p>
+          <span class="card__badge">Web Design</span>
+        </div>
+      </div>
+
+      <!-- Okładka modowa mockup — 1500x1125 -->
+      <div class="card ar-mockup reveal reveal-d6" data-img="PROJEKTY/PROJEKTY_STUDIA/OKŁADKA MODOWA PROJEKT NA STUDIA  mokap.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_STUDIA/OKŁADKA MODOWA PROJEKT NA STUDIA  mokap.png" alt="Okładka modowa — mockup" loading="lazy">
+        <span class="card__tag">Mockup</span>
+        <div class="card__overlay">
+          <h3 class="card__title">Okładka Modowa — Mockup</h3>
+          <p class="card__desc">Mockup okładki na betonowej powierzchni</p>
+          <span class="card__badge">3D Mockup</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Branding — SONIC logos -->
+    <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;margin:4rem 0 1.5rem;color:var(--text)" class="reveal">Branding — SONIC</h3>
+    <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:2rem" class="reveal">Logo dla fikcyjnej marki festiwalu muzyki eksperymentalnej — projekt studencki.</p>
+
+    <div class="brand-grid">
+      <div class="card reveal reveal-d1" data-img="PROJEKTY/PROJEKTY_STUDIA/BLACK logo na studia dla firmy fakowej Sonic.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_STUDIA/BLACK logo na studia dla firmy fakowej Sonic.png" alt="SONIC — wersja ciemna" loading="lazy">
+        <span class="card__tag">Logo</span>
+        <div class="card__overlay">
+          <h3 class="card__title">SONIC — Dark</h3>
+          <p class="card__desc">Wersja na ciemnym tle</p>
+          <span class="card__badge">Logo Design</span>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-d2" data-img="PROJEKTY/PROJEKTY_STUDIA/WHITE logo na studia dla firmy fakowej Soni.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_STUDIA/WHITE logo na studia dla firmy fakowej Soni.png" alt="SONIC — wersja jasna" loading="lazy">
+        <span class="card__tag">Logo</span>
+        <div class="card__overlay">
+          <h3 class="card__title">SONIC — Light</h3>
+          <p class="card__desc">Wersja na jasnym tle</p>
+          <span class="card__badge">Logo Design</span>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-d3" data-img="PROJEKTY/PROJEKTY_STUDIA/LOGO logo na studia dla firmy fakowej Soni.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_STUDIA/LOGO logo na studia dla firmy fakowej Soni.png" alt="SONIC — ikona" loading="lazy">
+        <span class="card__tag">Ikona</span>
+        <div class="card__overlay">
+          <h3 class="card__title">SONIC — Pełne Logo</h3>
+          <p class="card__desc">Festiwal muzyki eksperymentalnej</p>
+          <span class="card__badge">Brand Identity</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════════
+     02 — PROJEKTY BIZNESOWE
+     ══════════════════════════════════════════════════ -->
+<section class="section section--alt" id="biznesowe">
+  <div class="container">
+    <span class="section-num reveal">02 — Projekty Biznesowe</span>
+    <h2 class="section-title reveal">Realizacje dla Firm</h2>
+    <p class="section-desc reveal">Grafiki social media, materiały marketingowe i branding dla realnych klientów.</p>
+
+    <!-- Social Media Posts -->
+    <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;margin:4rem 0 1.5rem;color:var(--text)" class="reveal">Social Media</h3>
+    <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:2rem" class="reveal">Posty Instagram — budowanie marki osobistej i rozpoznawalności.</p>
+
+    <div class="social-grid">
+      <div class="card reveal reveal-d1" data-img="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 4.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 4.png" alt="Instagram post" loading="lazy">
+        <div class="card__overlay"><h3 class="card__title">Post #1</h3><span class="card__badge">Instagram</span></div>
+      </div>
+      <div class="card reveal reveal-d2" data-img="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 5.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 5.png" alt="Instagram post" loading="lazy">
+        <div class="card__overlay"><h3 class="card__title">Post #2</h3><span class="card__badge">Instagram</span></div>
+      </div>
+      <div class="card reveal reveal-d3" data-img="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 6.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 6.png" alt="Instagram post" loading="lazy">
+        <div class="card__overlay"><h3 class="card__title">Post #3</h3><span class="card__badge">Instagram</span></div>
+      </div>
+      <div class="card reveal reveal-d4" data-img="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 7.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 7.png" alt="Instagram post" loading="lazy">
+        <div class="card__overlay"><h3 class="card__title">Post #4</h3><span class="card__badge">Instagram</span></div>
+      </div>
+      <div class="card reveal reveal-d5" data-img="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 8.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 8.png" alt="Instagram post" loading="lazy">
+        <div class="card__overlay"><h3 class="card__title">Post #5</h3><span class="card__badge">Instagram</span></div>
+      </div>
+      <div class="card reveal reveal-d6" data-img="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 9.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 9.png" alt="Instagram post" loading="lazy">
+        <div class="card__overlay"><h3 class="card__title">Post #6</h3><span class="card__badge">Instagram</span></div>
+      </div>
+      <div class="card reveal reveal-d7" data-img="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 10.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 10.png" alt="Instagram post" loading="lazy">
+        <div class="card__overlay"><h3 class="card__title">Post #7</h3><span class="card__badge">Instagram</span></div>
+      </div>
+      <div class="card reveal reveal-d8" data-img="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 11.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 11.png" alt="Instagram post" loading="lazy">
+        <div class="card__overlay"><h3 class="card__title">Post #8</h3><span class="card__badge">Instagram</span></div>
+      </div>
+      <div class="card reveal reveal-d9" data-img="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 12.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_BIZNESOWE/Instagram post - 12.png" alt="Instagram post" loading="lazy">
+        <div class="card__overlay"><h3 class="card__title">Post #9</h3><span class="card__badge">Instagram</span></div>
+      </div>
+    </div>
+
+    <!-- Print & Marketing Materials -->
+    <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;margin:4rem 0 1.5rem;color:var(--text)" class="reveal">Materiały Marketingowe &amp; Print</h3>
+    <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:2rem" class="reveal">QR kody, regulaminy, materiały drukowane — komplet dla lokalnych firm.</p>
+
+    <div class="gallery-grid">
+      <!-- Tabakowa Chata — 514x771 portrait -->
+      <div class="card ar-portrait reveal reveal-d1" data-img="PROJEKTY/PROJEKTY_BIZNESOWE/Tabakowa Chata.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_BIZNESOWE/Tabakowa Chata.png" alt="Tabakowa Chata" loading="lazy">
+        <span class="card__tag">Branding</span>
+        <div class="card__overlay">
+          <h3 class="card__title">Tabakowa Chata</h3>
+          <p class="card__desc">Materiały graficzne dla sklepu</p>
+          <span class="card__badge">Branding</span>
+        </div>
+      </div>
+
+      <!-- QR Kod tabakowa — 595x842 portrait -->
+      <div class="card ar-portrait reveal reveal-d2" data-img="PROJEKTY/PROJEKTY_BIZNESOWE/QR Kod tabakowa chata.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_BIZNESOWE/QR Kod tabakowa chata.png" alt="QR Kod — Tabakowa Chata" loading="lazy">
+        <span class="card__tag">Marketing</span>
+        <div class="card__overlay">
+          <h3 class="card__title">QR Kod — Tabakowa Chata</h3>
+          <p class="card__desc">Kod QR do opinii Google</p>
+          <span class="card__badge">Marketing</span>
+        </div>
+      </div>
+
+      <!-- Regulamin — 595x842 portrait -->
+      <div class="card ar-portrait reveal reveal-d3" data-img="PROJEKTY/PROJEKTY_BIZNESOWE/Regulamin tabakowa chata.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_BIZNESOWE/Regulamin tabakowa chata.png" alt="Regulamin — Tabakowa Chata" loading="lazy">
+        <span class="card__tag">Print</span>
+        <div class="card__overlay">
+          <h3 class="card__title">Regulamin sklepu</h3>
+          <p class="card__desc">Materiał drukowany — regulamin punktu sprzedaży</p>
+          <span class="card__badge">Print Design</span>
+        </div>
+      </div>
+
+      <!-- QR Vape Room — 595x842 portrait -->
+      <div class="card ar-portrait reveal reveal-d4" data-img="PROJEKTY/PROJEKTY_BIZNESOWE/QR Vape Room Maków.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_BIZNESOWE/QR Vape Room Maków.png" alt="QR Vape Room Maków" loading="lazy">
+        <span class="card__tag">Marketing</span>
+        <div class="card__overlay">
+          <h3 class="card__title">Vape Room — QR Kod</h3>
+          <p class="card__desc">Materiały marketingowe z kodami QR</p>
+          <span class="card__badge">Marketing</span>
+        </div>
+      </div>
+
+      <!-- Logo BH — 1000x1000 square -->
+      <div class="card ar-square reveal reveal-d5" data-img="PROJEKTY/PROJEKTY_BIZNESOWE/logo BH.png">
+        <img class="card__img" src="PROJEKTY/PROJEKTY_BIZNESOWE/logo BH.png" alt="Logo BH" loading="lazy">
+        <span class="card__tag">Logo</span>
+        <div class="card__overlay">
+          <h3 class="card__title">Logo BH</h3>
+          <p class="card__desc">Projekt logotypu dla firmy</p>
+          <span class="card__badge">Logo Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════════════
+     03 — FILMY
+     ══════════════════════════════════════════════════ -->
+<section class="section" id="filmy">
+  <div class="container">
+    <span class="section-num reveal">03 — Filmy</span>
+    <h2 class="section-title reveal">Strony w Akcji</h2>
+    <p class="section-desc reveal">Nagrania prezentujące działanie stron internetowych — hover aby odtworzyć.</p>
+
+    <div class="carousel reveal" id="videoCarousel">
+      <div class="carousel__track" id="carouselTrack">
+        <!-- Slide 1 -->
+        <div class="carousel__slide" data-title="Biznes Home" data-tag="Web Design" data-desc="Prezentacja pełnej strony firmowej">
+          <video muted playsinline preload="metadata">
+            <source src="PROJEKTY/FILMY/BIZNES HOME.mov" type="video/mp4">
+          </video>
+        </div>
+        <!-- Slide 2 -->
+        <div class="carousel__slide" data-title="Tabakowa Chata" data-tag="Web Design" data-desc="Strona sklepu — nowoczesny design">
+          <video muted playsinline preload="metadata">
+            <source src="PROJEKTY/FILMY/TABAKOWA CHATA.mov" type="video/mp4">
+          </video>
+        </div>
+        <!-- Slide 3 -->
+        <div class="carousel__slide" data-title="Vape Room Maków" data-tag="Web Design" data-desc="Responsywna strona lokalu">
+          <video muted playsinline preload="metadata">
+            <source src="PROJEKTY/FILMY/VAPEROOM STRONA.mov" type="video/mp4">
+          </video>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel__btn carousel__btn--prev" aria-label="Poprzedni">&#8592;</button>
+      <button class="carousel__btn carousel__btn--next" aria-label="Następny">&#8594;</button>
+
+      <!-- Info overlay -->
+      <div class="carousel__info">
+        <div class="carousel__info-text">
+          <span id="carouselTag">Web Design</span>
+          <h3 id="carouselTitle">Biznes Home</h3>
+          <p id="carouselDesc">Prezentacja pełnej strony firmowej</p>
+        </div>
+        <div class="carousel__counter"><b>01</b> / 03</div>
+      </div>
+
+      <!-- Dots -->
+      <div class="carousel__dots">
+        <button class="carousel__dot active" data-index="0"></button>
+        <button class="carousel__dot" data-index="1"></button>
+        <button class="carousel__dot" data-index="2"></button>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="carousel__progress">
+        <div class="carousel__progress-bar" id="carouselProgress"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CTA ════════════ -->
+<section class="cta">
+  <div class="container">
+    <h2 class="cta-title reveal">Masz projekt?</h2>
+    <p class="cta-sub reveal reveal-d1">Stwórzmy coś mocnego razem.</p>
+    <a href="index.html#contact" class="cta-btn reveal reveal-d2">
+      Napisz do mnie
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2025 Maciej Makoś &middot; <a href="index.html">Wróć do CV</a></p>
+  </div>
+</footer>
+
+<!-- ════════════ LIGHTBOX ════════════ -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox__close">&times;</div>
+  <img class="lightbox__img" src="" alt="Podgląd">
+</div>
+
+<!-- ════════════ JAVASCRIPT ════════════ -->
+<script>
+/* ── Scroll Reveal (IntersectionObserver) ── */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── Video Carousel ── */
+(function() {
+  const carousel = document.getElementById('videoCarousel');
+  if (!carousel) return;
+  const track = document.getElementById('carouselTrack');
+  const slides = carousel.querySelectorAll('.carousel__slide');
+  const dots = carousel.querySelectorAll('.carousel__dot');
+  const prevBtn = carousel.querySelector('.carousel__btn--prev');
+  const nextBtn = carousel.querySelector('.carousel__btn--next');
+  const titleEl = document.getElementById('carouselTitle');
+  const tagEl = document.getElementById('carouselTag');
+  const descEl = document.getElementById('carouselDesc');
+  const counterEl = carousel.querySelector('.carousel__counter');
+  const progressBar = document.getElementById('carouselProgress');
+
+  let current = 0;
+  const total = slides.length;
+  let progressAnim = null;
+  let isAutoPlaying = true;
+
+  function goTo(index, direction) {
+    // Pause old video
+    const oldVideo = slides[current].querySelector('video');
+    if (oldVideo) { oldVideo.pause(); oldVideo.currentTime = 0; }
+
+    current = (index + total) % total;
+    track.style.transform = `translateX(-${current * 100}%)`;
+
+    // Update info with fade
+    const slide = slides[current];
+    const infoText = carousel.querySelector('.carousel__info-text');
+    infoText.style.opacity = '0';
+    infoText.style.transform = 'translateY(12px)';
+    setTimeout(() => {
+      tagEl.textContent = slide.dataset.tag;
+      titleEl.textContent = slide.dataset.title;
+      descEl.textContent = slide.dataset.desc;
+      counterEl.innerHTML = `<b>0${current + 1}</b> / 0${total}`;
+      infoText.style.opacity = '1';
+      infoText.style.transform = 'translateY(0)';
+    }, 250);
+
+    // Update dots
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+
+    // Play new video
+    const newVideo = slide.querySelector('video');
+    if (newVideo && isAutoPlaying) {
+      newVideo.currentTime = 0;
+      newVideo.play().catch(() => {});
+      startProgress(newVideo);
+    }
+  }
+
+  function startProgress(video) {
+    if (progressAnim) cancelAnimationFrame(progressAnim);
+    progressBar.style.transition = 'none';
+    progressBar.style.width = '0%';
+    function update() {
+      if (!video.duration) { progressAnim = requestAnimationFrame(update); return; }
+      const pct = (video.currentTime / video.duration) * 100;
+      progressBar.style.width = pct + '%';
+      if (video.currentTime >= video.duration - 0.15) {
+        // Auto-advance
+        goTo(current + 1);
+        return;
+      }
+      progressAnim = requestAnimationFrame(update);
+    }
+    progressAnim = requestAnimationFrame(update);
+  }
+
+  // Buttons
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  // Dots
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => goTo(parseInt(dot.dataset.index)));
+  });
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+    if (e.key === 'ArrowRight') goTo(current + 1);
+  });
+
+  // Touch swipe
+  let touchStartX = 0;
+  carousel.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  carousel.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) { diff > 0 ? goTo(current + 1) : goTo(current - 1); }
+  }, { passive: true });
+
+  // Auto-start first video when carousel is in view
+  const carouselObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const v = slides[0].querySelector('video');
+        if (v) { v.play().catch(() => {}); startProgress(v); }
+        carouselObs.unobserve(carousel);
+      }
+    });
+  }, { threshold: 0.3 });
+  carouselObs.observe(carousel);
+
+  // Info text transition
+  const infoText = carousel.querySelector('.carousel__info-text');
+  infoText.style.transition = 'opacity 0.35s, transform 0.35s var(--ease)';
+})();
+
+/* ── 3D Parallax tilt on cards ── */
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `translateY(-6px) perspective(800px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg)`;
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+/* ── Lightbox ── */
+const lightbox = document.getElementById('lightbox');
+const lbImg = lightbox.querySelector('.lightbox__img');
+const lbClose = lightbox.querySelector('.lightbox__close');
+
+document.querySelectorAll('.card[data-img]').forEach(card => {
+  card.addEventListener('click', () => {
+    lbImg.src = card.dataset.img;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+});
+function closeLB() { lightbox.classList.remove('active'); document.body.style.overflow = ''; }
+lbClose.addEventListener('click', closeLB);
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLB(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+
+/* ── Nav scroll effect ── */
+const nav = document.querySelector('.nav');
+window.addEventListener('scroll', () => {
+  nav.style.background = scrollY > 60 ? 'rgba(8,8,13,0.95)' : 'rgba(8,8,13,0.75)';
+}, { passive: true });
+
+/* ── Active nav link highlight ── */
+const sections = document.querySelectorAll('.section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (scrollY >= s.offsetTop - 200) current = s.id; });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+
+/* ── Smooth scroll for anchor links ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>

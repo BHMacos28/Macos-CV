@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Claude AI (internal settings)
+.claude/
+
+# Archives & temp files
+*.zip
+*.tar.gz
+*.rar
+
+# Old versions
+CV_MMM.html
+CV_Maciej\ Makoś.html
+
+# OS generated
+*~
