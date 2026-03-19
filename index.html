@@ -572,13 +572,23 @@ section {
   color: rgba(255,255,255,0.5);
   background: transparent;
 }
-.about-photo-frame:hover .badge-work {
+.about-photo-frame:hover .badge-work,
+.about-photo-frame.touch-active .badge-work {
   background: transparent;
   color: rgba(255,255,255,0.5);
 }
-.about-photo-frame:hover .badge-free {
+.about-photo-frame:hover .badge-free,
+.about-photo-frame.touch-active .badge-free {
   background: var(--orange-500);
   color: #fff;
+}
+.about-photo-frame.touch-active .photo-work {
+  opacity: 0;
+  transform: scale(1.06);
+}
+.about-photo-frame.touch-active .photo-free {
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* ── FLOAT STAT ON PHOTO ── */
@@ -1500,6 +1510,36 @@ footer {
   .hero-name { font-size: clamp(3rem, 16vw, 6rem); }
   .section-label { justify-content: flex-start; }
   .section-title { text-align: left; }
+
+  /* ── Fix: hero scroll indicator - proper centering on mobile ── */
+  .hero-scroll {
+    left: 0;
+    right: 0;
+    transform: none;
+    align-items: center;
+  }
+
+  /* ── Fix: about section - ensure photos display on mobile ── */
+  .about-photo-frame {
+    min-height: 280px;
+  }
+  .photo-switcher {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  /* ── Fix: contact info - left aligned on mobile ── */
+  .contact-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    justify-content: flex-start;
+  }
+  .contact-buttons {
+    justify-content: flex-start;
+  }
 }
 
 /* ═══════════════════════════════════════════
@@ -2253,6 +2293,22 @@ document.querySelectorAll('.portfolio-item').forEach(item => {
     item.style.transform = '';
   });
 });
+
+// ── Photo switcher: touch support for mobile ──
+(function() {
+  const frame = document.querySelector('.about-photo-frame');
+  if (!frame) return;
+  let toggled = false;
+  frame.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    toggled = !toggled;
+    if (toggled) {
+      frame.classList.add('touch-active');
+    } else {
+      frame.classList.remove('touch-active');
+    }
+  }, { passive: false });
+})();
 
 // ── Active nav link highlighting ──
 const sections = document.querySelectorAll('section[id]');
